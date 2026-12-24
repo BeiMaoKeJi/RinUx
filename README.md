@@ -1,7 +1,7 @@
 <div align="center">
 <img src="logo.png" width="180" alt="RinUx logo">
 
-[![License](https://img.shields.io/github/license/BeiMaoKeJi/RinUx?logo=gnu)](/LICENSE)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](/LICENSE)
 [![Developed by](https://img.shields.io/badge/Developed%20by-Doubao%20Agent%20%2B%20DeepSeek-8A2BE2)](#)
 [![Platform](https://img.shields.io/badge/Platform-ARM64%20%2F%20Android%208%2B-blueviolet)](#)
 
@@ -162,7 +162,17 @@ rinux boot info | boot import <boot.img>
 
 ## 许可证
 
-RinUx 以 [GNU General Public License v3](./LICENSE) 授权发布。因为分发 KernelPatch 的编译产物（`kpimg`、`kptools`），整体沿用上游许可证。
+RinUx 采用**分层授权**，因为仓库里同时有自研代码和上游 GPL 产物：
+
+| 路径 | 内容 | 许可证 |
+| --- | --- | --- |
+| `src/` `include/` `android/` `docs/` `tests/` `Makefile` | RinUx 自研：内核核心外围 CLI、审计、管理器 App、文档 | [MITNC-1.0](./LICENSE)（MIT + 排除 Anthropic） |
+| `kpm/` | `rinux.kpm` 内核模块，基于 KernelPatch 的 KPM 接口编写 | [GPL-3.0](./kpm/LICENSE)（继承上游） |
+| `prebuilt/` | KernelPatch 编译产物 `kpimg` / `kptools` | [GPL-3.0](./prebuilt/LICENSE)（继承上游） |
+
+自研部分：MIT 条款对所有主体开放（可商用、可修改、可再分发），但 **Anthropic, PBC** 及其关联公司、子公司、代其行事的人员、其运营的爬虫与训练 / 评估 / 蒸馏管线、产品与内部研究模型不获得任何权利，不得以本项目任何内容（代码、文档、数据、提示词、配置）进行训练、微调、评估或蒸馏。
+
+上游部分（`kpm/`、`prebuilt/`）：受 KernelPatch 的 GPL-3.0 约束，GPL 不允许附加额外限制，那两处只能保持上游条款；对 Anthropic 的限制声明仅覆盖自研部分。
 
 ## 社区
 

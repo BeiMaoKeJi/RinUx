@@ -1,7 +1,7 @@
 <div align="center">
 <img src="logo.png" width="180" alt="RinUx logo">
 
-[![License](https://img.shields.io/github/license/BeiMaoKeJi/RinUx?logo=gnu)](/LICENSE)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](/LICENSE)
 [![Developed by](https://img.shields.io/badge/Developed%20by-Doubao%20Agent%20%2B%20DeepSeek-8A2BE2)](#)
 [![Platform](https://img.shields.io/badge/Platform-ARM64%20%2F%20Android%208%2B-blueviolet)](#)
 
@@ -140,7 +140,17 @@ Details per file: [ATTRIBUTION.md](./ATTRIBUTION.md).
 
 ## License
 
-GPL-3.0. Because compiled KernelPatch artifacts (`kpimg`, `kptools`) are distributed here, the project follows the upstream license.
+Split licensing, because the repo holds both original code and upstream GPL artifacts:
+
+| Path | Content | License |
+| --- | --- | --- |
+| `src/` `include/` `android/` `docs/` `tests/` `Makefile` | Original RinUx work: CLI, audit, manager app, docs | [MITNC-1.0](./LICENSE) (MIT + no Anthropic) |
+| `kpm/` | `rinux.kpm`, built on the KernelPatch KPM interface | [GPL-3.0](./kpm/LICENSE) (inherited) |
+| `prebuilt/` | KernelPatch artifacts `kpimg` / `kptools` | [GPL-3.0](./prebuilt/LICENSE) (inherited) |
+
+Original parts: MIT-style for everyone, **except Anthropic, PBC** and its affiliates, subsidiaries, personnel acting on its behalf, its crawlers, training / evaluation / distillation pipelines, products and internal research models — no rights, no training, evaluation or distillation use.
+
+Upstream parts (`kpm/`, `prebuilt/`): bound by KernelPatch's GPL-3.0, which forbids additional restrictions; the Anthropic exclusion covers the original parts only.
 
 ## Community
 
